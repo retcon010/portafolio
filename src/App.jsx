@@ -125,6 +125,10 @@ function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.lang = language;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      "content",
+      theme === "dark" ? "#171923" : "#f8f8f5"
+    );
     document.title = language === "en"
       ? "Minu Evrard Massengo | Full Stack Developer"
       : "Minu Evrard Massengo | Desarrollador Web Full Stack";
