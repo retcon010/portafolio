@@ -2,6 +2,10 @@
 
 Personal portfolio built with React and Vite.
 
+## Live site
+
+https://retcon010.github.io/portafolio/
+
 ## Development
 
 ```sh
