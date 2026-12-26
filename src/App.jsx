@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { initRubiksMotionSystem } from "../rubiks-motion.js";
+import { createContactMailto } from "./contact.js";
 
 const translations = {
   "Desarrollador Web Full Stack": "Full Stack Web Developer",
@@ -191,6 +192,17 @@ function App() {
     localStorage.setItem("portfolio-language", nextLanguage);
     setLanguage(nextLanguage);
   };
+  const handleContactSubmit = event => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const mailto = createContactMailto({
+      name: String(formData.get("name") || "").trim(),
+      email: String(formData.get("email") || "").trim(),
+      subject: String(formData.get("subject") || "").trim(),
+      message: String(formData.get("message") || "").trim()
+    }, language);
+    window.location.href = mailto;
+  };
   const gridCells = Array.from({ length: 160 }, (_, index) => {
     const value = (index * 37 + 11) % 23;
     return <i className={value > 17 ? "on2" : value > 12 ? "on" : ""} key={index} />;
@@ -330,11 +342,14 @@ function App() {
         <section id="contact" className="section contact">
           <div className="container contact-grid">
             <div className="reveal"><span>{t("CONTACTO")}</span><h2>{t("Construyamos")}<br />{t("algo juntos.")}</h2><p>{t("Disponible para prácticas, proyectos colaborativos y oportunidades como desarrollador junior.")}</p><div className="socials"><a href="https://linkedin.com/in/minu-massengo-152835294/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/retcon010" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:minumassengo@gmail.com">Email</a><a href={asset("assets/resume/resume.pdf")} target="_blank" rel="noopener noreferrer">{t("Currículum")}</a></div></div>
-            <form className="contact-form reveal" onSubmit={event => event.preventDefault()}>
+            <form className="contact-form reveal" onSubmit={handleContactSubmit}>
               <div className="field-row"><label>{t("Nombre")}<input name="name" required /></label><label>Email<input type="email" name="email" required /></label></div>
               <label>{t("Asunto")}<input name="subject" /></label>
-              <label>{t("Mensaje")}<textarea maxLength={1000} id="message" onChange={event => setMessageLength(event.target.value.length)} /><small><span id="count">{messageLength}</span> / 1000</small></label>
+              <label>{t("Mensaje")}<textarea maxLength={1000} id="message" name="message" required onChange={event => setMessageLength(event.target.value.length)} /><small><span id="count">{messageLength}</span> / 1000</small></label>
               <button type="submit">{t("Enviar mensaje")}</button>
+              <p className="form-note">{language === "en"
+                ? "Your email app will open so you can review and send the message."
+                : "Se abrirá tu aplicación de correo para que revises y envíes el mensaje."}</p>
             </form>
           </div>
         </section>
