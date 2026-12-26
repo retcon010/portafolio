@@ -3,7 +3,7 @@ import { initRubiksMotionSystem } from "../rubiks-motion.js";
 import { createContactMailto } from "./contact.js";
 
 const translations = {
-  "Desarrollador Web Full Stack": "Full Stack Web Developer",
+  "Desarrollador Junior": "Junior Developer",
   "Sobre mí": "About Me",
   "Descargar currículum": "Download Resume",
   "CONÓCEME": "GET TO KNOW ME",
@@ -131,8 +131,8 @@ function App() {
       theme === "dark" ? "#171923" : "#f8f8f5"
     );
     document.title = language === "en"
-      ? "Minu Evrard Massengo | Full Stack Developer"
-      : "Minu Evrard Massengo | Desarrollador Web Full Stack";
+      ? "Minu Evrard Massengo | Junior Developer"
+      : "Minu Evrard Massengo | Desarrollador Junior";
     localStorage.setItem("portfolio-language", language);
   }, [language, theme]);
 
@@ -240,7 +240,7 @@ function App() {
           <div className="container hero-grid">
             <div className="hero-copy reveal">
               <h1>Minu Evrard<br />Massengo</h1>
-              <p className="eyebrow">{t("Desarrollador Web Full Stack")}</p>
+              <p className="eyebrow">{t("Desarrollador Junior")}</p>
               <div className="terminal"><span>&gt;</span><span id="typed">{typedText}</span><i /></div>
               <a className="button" href={asset("assets/resume/resume.pdf")} target="_blank" rel="noopener noreferrer">
                 {t("Descargar currículum")} <span className="download">↓</span>
